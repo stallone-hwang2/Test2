@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10連抽 員工抽獎</title>
+<style>
+:root {
+  --p: #e0e0e0;
+  --s: #a0a0a0;
+  --t: #707070;
+  --bg2: #2a2a2a;
+  --b: #404040;
+  --color-text-primary: #e0e0e0;
+  --color-text-secondary: #a0a0a0;
+  --color-text-tertiary: #707070;
+  --color-text-info: #85B7EB;
+  --color-text-danger: #F09595;
+  --color-text-success: #97C459;
+  --color-text-warning: #EF9F27;
+  --color-background-primary: #1a1a1a;
+  --color-background-secondary: #2a2a2a;
+  --color-background-tertiary: #111111;
+  --color-background-info: #0C447C;
+  --color-background-danger: #791F1F;
+  --color-background-success: #27500A;
+  --color-background-warning: #633806;
+  --color-border-primary: rgba(255,255,255,0.4);
+  --color-border-secondary: rgba(255,255,255,0.3);
+  --color-border-tertiary: rgba(255,255,255,0.15);
+  --color-border-info: #85B7EB;
+  --color-border-danger: #F09595;
+  --color-border-success: #97C459;
+  --color-border-warning: #EF9F27;
+  --font-sans: system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: ui-monospace, monospace;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 1.5rem;
+  font-family: var(--font-sans);
+  background: #1a1a1a;
+  color: #e0e0e0;
+  line-height: 1.7;
+  font-size: 16px;
+}
+svg .t  { font-family: var(--font-sans); font-size: 14px; fill: var(--p); }
+svg .ts { font-family: var(--font-sans); font-size: 12px; fill: var(--s); }
+svg .th { font-family: var(--font-sans); font-size: 14px; font-weight: 500; fill: var(--p); }
+svg .box { fill: var(--bg2); stroke: var(--b); }
+svg .node { cursor: pointer; }
+svg .node:hover { opacity: 0.8; }
+svg .arr { stroke: var(--t); stroke-width: 1.5; fill: none; }
+svg .leader { stroke: var(--t); stroke-width: 0.5; stroke-dasharray: 4 3; fill: none; }
+svg .c-purple > rect, svg .c-purple > circle, svg .c-purple > ellipse { fill: #3C3489; stroke: #AFA9EC; }
+svg .c-purple > .th, svg .c-purple > .t { fill: #CECBF6; }
+svg .c-purple > .ts { fill: #AFA9EC; }
+svg rect.c-purple, svg circle.c-purple, svg ellipse.c-purple { fill: #3C3489; stroke: #AFA9EC; }
+svg .c-teal > rect, svg .c-teal > circle, svg .c-teal > ellipse { fill: #085041; stroke: #5DCAA5; }
+svg .c-teal > .th, svg .c-teal > .t { fill: #9FE1CB; }
+svg .c-teal > .ts { fill: #5DCAA5; }
+svg rect.c-teal, svg circle.c-teal, svg ellipse.c-teal { fill: #085041; stroke: #5DCAA5; }
+svg .c-coral > rect, svg .c-coral > circle, svg .c-coral > ellipse { fill: #712B13; stroke: #F0997B; }
+svg .c-coral > .th, svg .c-coral > .t { fill: #F5C4B3; }
+svg .c-coral > .ts { fill: #F0997B; }
+svg rect.c-coral, svg circle.c-coral, svg ellipse.c-coral { fill: #712B13; stroke: #F0997B; }
+svg .c-pink > rect, svg .c-pink > circle, svg .c-pink > ellipse { fill: #72243E; stroke: #ED93B1; }
+svg .c-pink > .th, svg .c-pink > .t { fill: #F4C0D1; }
+svg .c-pink > .ts { fill: #ED93B1; }
+svg rect.c-pink, svg circle.c-pink, svg ellipse.c-pink { fill: #72243E; stroke: #ED93B1; }
+svg .c-gray > rect, svg .c-gray > circle, svg .c-gray > ellipse { fill: #444441; stroke: #B4B2A9; }
+svg .c-gray > .th, svg .c-gray > .t { fill: #D3D1C7; }
+svg .c-gray > .ts { fill: #B4B2A9; }
+svg rect.c-gray, svg circle.c-gray, svg ellipse.c-gray { fill: #444441; stroke: #B4B2A9; }
+svg .c-blue > rect, svg .c-blue > circle, svg .c-blue > ellipse { fill: #0C447C; stroke: #85B7EB; }
+svg .c-blue > .th, svg .c-blue > .t { fill: #B5D4F4; }
+svg .c-blue > .ts { fill: #85B7EB; }
+svg rect.c-blue, svg circle.c-blue, svg ellipse.c-blue { fill: #0C447C; stroke: #85B7EB; }
+svg .c-green > rect, svg .c-green > circle, svg .c-green > ellipse { fill: #27500A; stroke: #97C459; }
+svg .c-green > .th, svg .c-green > .t { fill: #C0DD97; }
+svg .c-green > .ts { fill: #97C459; }
+svg rect.c-green, svg circle.c-green, svg ellipse.c-green { fill: #27500A; stroke: #97C459; }
+svg .c-amber > rect, svg .c-amber > circle, svg .c-amber > ellipse { fill: #633806; stroke: #EF9F27; }
+svg .c-amber > .th, svg .c-amber > .t { fill: #FAC775; }
+svg .c-amber > .ts { fill: #EF9F27; }
+svg rect.c-amber, svg circle.c-amber, svg ellipse.c-amber { fill: #633806; stroke: #EF9F27; }
+svg .c-red > rect, svg .c-red > circle, svg .c-red > ellipse { fill: #791F1F; stroke: #F09595; }
+svg .c-red > .th, svg .c-red > .t { fill: #F7C1C1; }
+svg .c-red > .ts { fill: #F09595; }
+svg rect.c-red, svg circle.c-red, svg ellipse.c-red { fill: #791F1F; stroke: #F09595; }
+button {
+  background: transparent;
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  color: var(--color-text-primary);
+  padding: 6px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+button:hover { background: var(--color-background-secondary); }
+button:active { transform: scale(0.98); }
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 4px;
+  background: var(--color-border-secondary);
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-text-primary);
+  cursor: pointer;
+}
+input[type="text"], input[type="number"], textarea, select {
+  height: 36px;
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  color: var(--color-text-primary);
+  padding: 0 10px;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  outline: none;
+}
+input[type="text"]:hover, input[type="number"]:hover, textarea:hover, select:hover {
+  border-color: var(--color-border-secondary);
+}
+input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus {
+  border-color: var(--color-border-primary);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.1);
+}
+@keyframes _fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div id="root">
+<div style="max-width: 820px; margin: 0 auto;">
+
+<div>
+  <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+    <div>
+      <h1 style="font-size: 22px; font-weight: 500; margin: 0 0 4px;">2026 員工年終感恩抽獎</h1>
+      <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0;">主辦：宏遠科技股份有限公司　人資暨職福會　活動代碼 WELF-2026Q4</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 6px 12px;">
+      <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--color-text-success); display: inline-block;"></span>
+      連線中．即時開獎
+    </div>
+  </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 1.5rem 0;">
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+    <div style="font-size: 13px; color: var(--color-text-secondary);">可用抽獎券</div>
+    <div style="font-size: 24px; font-weight: 500; margin-top: 4px;" id="m-ticket">24</div>
+  </div>
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+    <div style="font-size: 13px; color: var(--color-text-secondary);">本次消耗</div>
+    <div style="font-size: 24px; font-weight: 500; margin-top: 4px;" id="m-cost">0</div>
+  </div>
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+    <div style="font-size: 13px; color: var(--color-text-secondary);">累計參與</div>
+    <div style="font-size: 24px; font-weight: 500; margin-top: 4px;">1,286</div>
+  </div>
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+    <div style="font-size: 13px; color: var(--color-text-secondary);">獎項總數</div>
+    <div style="font-size: 24px; font-weight: 500; margin-top: 4px;">150</div>
+  </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0 0 1.5rem;" id="board"></div>
+
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 1.5rem;">
+  <button id="spin" style="flex: 1; min-width: 200px; font-size: 16px; font-weight: 500; padding: 12px 20px; border-color: var(--color-border-info); color: var(--color-text-info);">10 連抽</button>
+  <button id="reset" style="padding: 12px 20px;">重置</button>
+  <span id="status" style="font-size: 13px; color: var(--color-text-secondary);"></span>
+</div>
+
+<div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem;">
+  <h2 style="font-size: 16px; font-weight: 500; margin: 0 0 12px;">獎項與中獎機率</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 24px; font-size: 13px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span style="background: #633806; color: #FAC775; font-size: 12px; padding: 2px 10px; border-radius: var(--border-radius-md);">頭獎</span>
+      <span style="color: var(--color-text-secondary); flex: 1;">家電精品</span>
+      <span style="font-weight: 500;">2%</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span style="background: #3C3489; color: #CECBF6; font-size: 12px; padding: 2px 10px; border-radius: var(--border-radius-md);">貳獎</span>
+      <span style="color: var(--color-text-secondary); flex: 1;">3C 配件</span>
+      <span style="font-weight: 500;">8%</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span style="background: #085041; color: #9FE1CB; font-size: 12px; padding: 2px 10px; border-radius: var(--border-radius-md);">參獎</span>
+      <span style="color: var(--color-text-secondary); flex: 1;">生活選物</span>
+      <span style="font-weight: 500;">25%</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span style="background: #444441; color: #D3D1C7; font-size: 12px; padding: 2px 10px; border-radius: var(--border-radius-md);">普獎</span>
+      <span style="color: var(--color-text-secondary); flex: 1;">超商商品卡</span>
+      <span style="font-weight: 500;">65%</span>
+    </div>
+  </div>
+  <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 12px 0 0;">中獎機率經第三方公證；獎項以實物為準，不得折換現金。客服分機 1688。</p>
+</div>
+
+<style>
+.card{position:relative;aspect-ratio:3/4;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);background:var(--color-background-secondary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center;overflow:hidden;transition:opacity .35s ease,transform .35s ease,border-color .35s ease}
+.card.face{opacity:.35}
+.card.pop{animation:pop .45s ease both}
+.card .tier{font-size:12px;padding:2px 10px;border-radius:var(--border-radius-md)}
+.card .name{font-size:13px;line-height:1.4;color:var(--color-text-primary)}
+.card .idx{position:absolute;top:6px;left:8px;font-size:11px;color:var(--color-text-tertiary)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+</style>
+
+<script>
+(function(){
+  var TIERS=[
+    {label:"頭獎",weight:2,bg:"#633806",fg:"#FAC775",items:["65吋 4K 智慧電視","Dyson 無線吸塵器","萬元現金紅包"]},
+    {label:"貳獎",weight:8,bg:"#3C3489",fg:"#CECBF6",items:["AirPods 無線耳機","Apple Watch SE","智慧氣炸鍋"]},
+    {label:"參獎",weight:25,bg:"#085041",fg:"#9FE1CB",items:["連鎖咖啡禮券 $500","多功能保溫瓶","10000mAh 行動電源"]},
+    {label:"普獎",weight:65,bg:"#444441",fg:"#D3D1C7",items:["7-11 商品卡 $100","精美馬克杯","環保提袋"]}
+  ];
+  var board=document.getElementById("board"),spin=document.getElementById("spin"),
+      reset=document.getElementById("reset"),status=document.getElementById("status"),
+      mt=document.getElementById("m-ticket"),mc=document.getElementById("m-cost");
+  var tickets=24,busy=false;
+
+  function draw(){
+    var total=TIERS.reduce(function(a,t){return a+t.weight},0),r=Math.random()*total,n=0;
+    for(var i=0;i<TIERS.length;i++){n+=TIERS[i].weight;if(r<n)return TIERS[i];}
+    return TIERS[TIERS.length-1];
+  }
+  function face(i){
+    return '<div class="card face" id="c'+i+'"><div class="idx">'+String(i+1).padStart(2,"0")+'</div>'+
+      '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5F5E5A" stroke-width="1.2">'+
+      '<rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18M12 8v13M12 8c-3 0-5-1.2-5-3s1.4-2 2.5-1.2C11 4.7 12 6.3 12 8zm0 0c3 0 5-1.2 5-3s-1.4-2-2.5-1.2C13 4.7 12 6.3 12 8z"/></svg>'+
+      '<div class="name" style="color:var(--color-text-tertiary)">未開獎</div></div>';
+  }
+  function init(){
+    board.innerHTML="";
+    for(var i=0;i<10;i++)board.insertAdjacentHTML("beforeend",face(i));
+    status.textContent="";mc.textContent="0";
+  }
+  function render(t){
+    return '<div class="idx">'+'</div><span class="tier" style="background:'+t.bg+';color:'+t.fg+';margin-bottom:2px;">'+t.label+'</span>'+
+      '<div class="name">'+t.items[Math.floor(Math.random()*t.items.length)]+'</div>';
+  }
+  function spinAll(){
+    if(busy)return;
+    if(tickets<10){status.textContent="抽獎券不足，請洽職福會補充。";return;}
+    busy=true;tickets-=10;mt.textContent=tickets;mc.textContent="10";
+    spin.disabled=true;reset.disabled=true;status.textContent="開獎中…";
+    var wins={},flip=[];
+    for(var i=0;i<10;i++){
+      var t=draw();wins[t.label]=(wins[t.label]||0)+1;flip.push(t);
+      var c=document.getElementById("c"+i);
+      c.innerHTML=render(t);
+      (function(card,i,t){setTimeout(function(){
+        card.style.transitionDelay="0ms";
+        card.classList.remove("face");card.classList.add("pop");
+        card.style.borderColor=t.fg;
+        if(i===9){
+          busy=false;spin.disabled=false;reset.disabled=false;
+          var s=TIERS.filter(function(x){return wins[x.label]}).map(function(x){return x.label+" "+wins[x.label]+" 項"}).join("、");
+          status.textContent="本次獲得：" + s;
+          if(tickets<10)spin.textContent="抽獎券不足";
+        }
+      },120*i+80);})(c,i,t);
+    }
+  }
+  spin.addEventListener("click",spinAll);
+  reset.addEventListener("click",function(){tickets=24;mt.textContent=tickets;spin.textContent="10 連抽";spin.disabled=false;init();});
+  init();
+})();
+</script>
+
+</div>
+
+</div>
+</body>
+</html>
